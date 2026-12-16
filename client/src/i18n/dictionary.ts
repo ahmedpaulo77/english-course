@@ -157,6 +157,7 @@ export const ar = {
 
   'role.admin': 'مدرّس / أدمن',
   'role.student': 'طالب',
+  'admin.displayName': 'الأدمن',
 
   // ── التنقّل جوه مساحة المستخدم ──
   'nav.appHome': 'الرئيسية',
@@ -431,6 +432,7 @@ export const en: Record<DictKey, string> = {
 
   'role.admin': 'Teacher / Admin',
   'role.student': 'Student',
+  'admin.displayName': 'Admin',
 
   // ── Navigation inside the user area ──
   'nav.appHome': 'Home',

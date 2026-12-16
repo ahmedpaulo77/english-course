@@ -29,7 +29,7 @@ export default function DashboardHome() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold text-ink-900 sm:text-3xl">
-          {t('app.welcome')}، {user.name}
+          {t('app.welcome')}، {isAdmin ? t('admin.displayName') : user.name}
         </h1>
         <p className="mt-1 text-ink-500">{t('app.accountSubtitle')}</p>
       </div>

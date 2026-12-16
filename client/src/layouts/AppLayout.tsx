@@ -62,7 +62,9 @@ export default function AppLayout() {
 
           <div className="flex items-center gap-2">
             {user && (
-              <span className="hidden text-sm font-bold text-ink-700 sm:inline">{user.name}</span>
+              <span className="hidden text-sm font-bold text-ink-700 sm:inline">
+                {isAdmin ? t('admin.displayName') : user.name}
+              </span>
             )}
             <ThemeToggle />
             <LanguageToggle />

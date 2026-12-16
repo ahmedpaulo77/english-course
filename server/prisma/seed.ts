@@ -49,7 +49,7 @@ async function main() {
     data: {
       role: 'ADMIN',
       loginId: ADMIN_ID,
-      name: 'إدارة المدرسة',
+      name: 'الأدمن',
       passwordHash: adminHash,
       status: 'ACTIVE',
       mustChangePassword: false,
