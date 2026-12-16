@@ -1,0 +1,40 @@
+# إعدادات نشر الباك إند على Render (monorepo).
+# الطريقة الأسهل: Render → New + → Blueprint → اختار الريبو ده، هيقرأ الملف لوحده.
+services:
+  - type: web
+    name: lingua-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: server
+    # --include=dev ضرورية: البِلد محتاج prisma + typescript، وهما devDependencies.
+    buildCommand: npm ci --include=dev && npm run build
+    # بيعمل الميجريشن على قاعدة البيانات قبل ما يشغّل السيرفر.
+    startCommand: npm run db:deploy && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render يولّد مفتاح قوي تلقائياً.
+      - key: JWT_SECRET
+        generateValue: true
+      # القيم دي بتتحط من لوحة Render (sync: false يعني مفيش قيمة في الملف).
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      # نطاق الواجهة المسموح له (رابط Cloudflare Pages) — تعدّله بعد أول نشر.
+      - key: CORS_ORIGIN
+        sync: false
+      - key: BUNNY_LIBRARY_ID
+        sync: false
+      - key: BUNNY_EMBED_TOKEN_KEY
+        sync: false
+      - key: ACCESS_TOKEN_TTL
+        value: 15m
+      - key: SESSION_IDLE_MINUTES
+        value: '20'
+      - key: SESSION_TTL_DAYS
+        value: '30'
+      - key: BUNNY_PLAYBACK_TTL_MINUTES
+        value: '120'

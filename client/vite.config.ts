@@ -4,7 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 export default defineConfig({
-  base: './',
+  // لازم '/' مش './' — المسارات النسبية بتكسر الموقع على الروابط الداخلية
+  // زي /app/levels/xxx لما الصفحة تتحمّل مباشرة (refresh أو لينك مباشر).
+  base: '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
