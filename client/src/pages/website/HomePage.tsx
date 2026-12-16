@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom'
 import Reveal from '@/components/ui/Reveal'
 import { useT, useLangStore } from '@/i18n'
 import { whatsappLink } from '@/lib/brand'
+import { assetUrl } from '@/lib/assets'
 
 const FEATURES = [
   { icon: Stack, title: 'features.1.title', desc: 'features.1.desc' },
@@ -76,7 +77,7 @@ export default function HomePage() {
         {/* خلفية: صورة + شبكة + هالات متحركة */}
         <img
           aria-hidden
-          src="/images/hero-bg.jpg"
+          src={assetUrl('images/hero-bg.jpg')}
           alt=""
           className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover"
         />
@@ -180,7 +181,7 @@ export default function HomePage() {
             <div className="rounded-3xl border border-line bg-surface p-4 shadow-2xl shadow-brand-900/10">
               <div className="group/video relative grid aspect-video place-items-center overflow-hidden rounded-2xl">
                 <img
-                  src="/images/hero-lesson.jpg"
+                  src={assetUrl('images/hero-lesson.jpg')}
                   alt={t('content.1.title')}
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover/video:scale-105"
                 />
@@ -353,7 +354,7 @@ export default function HomePage() {
                   className="absolute -inset-5 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-500/35 via-accent-500/30 to-brand-700/35 blur-2xl"
                 />
                 <img
-                  src="/images/showcase-student.jpg"
+                  src={assetUrl('images/showcase-student.jpg')}
                   alt={t('showcase.title')}
                   loading="lazy"
                   className="w-full rounded-3xl border border-line object-cover shadow-2xl shadow-brand-900/25"

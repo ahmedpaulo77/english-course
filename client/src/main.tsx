@@ -11,10 +11,14 @@ const queryClient = new QueryClient({
   },
 })
 
+// على GitHub Pages التطبيق بيتنشر تحت /english-course/، فلازم الـ Router
+// يعرف الـ basename عشان المسارات الداخلية تشتغل صح.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <App />
       </BrowserRouter>
     </QueryClientProvider>
