@@ -1,0 +1,167 @@
+// Lingua — منصة فيديوهات تعليم الإنجليزية (للمشتركين فقط)
+// Prisma 7. الكلاينت المولّد بيتحفظ في src/generated/prisma.
+//
+// شكل المحتوى الآن:      Level ──> Video
+// لاحقاً لو حبينا نضيف طبقة "كورس" نضيف جدول Course ويكون: Course ──> Level ──> Video
+// (مفيش حاجة هتتكسر، بس هنضيف عمود courseId اختياري على Level).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  STUDENT
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+// المصدر بيبدأ بـ bunny، وسايبينه enum عشان نقدر نضيف مزوّدين تانيين بعدين.
+enum VideoSource {
+  BUNNY
+}
+
+// ─────────────────────────────────────────────
+// المستخدمون (الأدمن = المدرسة، والطالب)
+// ─────────────────────────────────────────────
+
+model User {
+  id       String     @id @default(cuid())
+  role     Role       @default(STUDENT)
+  loginId  String     @unique // الـ ID اللي الطالب بيدخل بيه (فريد)
+  name     String
+  phone    String?
+  passwordHash String
+  status   UserStatus @default(ACTIVE)
+  // لو الأدمن أنشأ الحساب بباسورد مؤقت، نطلب من الطالب يغيّره أول دخول.
+  mustChangePassword Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions    Session[]
+  levelGrants LevelGrant[]
+  videoGrants VideoGrant[]
+  adminLogs   AdminLog[]   @relation("AdminLogs")
+
+  @@index([role])
+  @@index([status])
+}
+
+// ─────────────────────────────────────────────
+// الجلسات (قاعدة الجهاز الواحد + انتهاء بالخمول)
+// ─────────────────────────────────────────────
+
+model Session {
+  id               String    @id @default(cuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokenHash String    @unique // بنخزّن هاش الـ refresh token مش التوكن نفسه
+  deviceId         String?
+  userAgent        String?
+  ip               String?
+  lastSeenAt       DateTime  @default(now()) // بتتحدّث مع كل heartbeat
+  expiresAt        DateTime
+  revokedAt        DateTime? // لو مش null يبقى الجلسة متصفّرة/منتهية
+  createdAt        DateTime  @default(now())
+
+  @@index([userId])
+  @@index([userId, revokedAt])
+}
+
+// ─────────────────────────────────────────────
+// المحتوى: المستويات والفيديوهات
+// ─────────────────────────────────────────────
+
+model Level {
+  id      String @id @default(cuid())
+  slug    String @unique // مثال: "level-1"
+  titleAr String
+  titleEn String
+  order   Int // ترتيب المستوى (1..5)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  videos      Video[]
+  levelGrants LevelGrant[]
+
+  @@index([order])
+}
+
+model Video {
+  id        String @id @default(cuid())
+  levelId   String
+  level     Level  @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  title     String
+  bunnyGuid String // معرّف الفيديو في Bunny Stream (بنخزّن الرقم بس)
+  order     Int // ترتيب الفيديو جوه المستوى
+  source    VideoSource @default(BUNNY)
+  durationSeconds Int?
+  thumbnailUrl    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  videoGrants VideoGrant[]
+
+  @@unique([levelId, order])
+  @@index([levelId])
+}
+
+// ─────────────────────────────────────────────
+// الصلاحيات: مستوى كامل، أو فيديوهات معيّنة
+// ─────────────────────────────────────────────
+
+model LevelGrant {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  levelId   String
+  level     Level    @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, levelId])
+}
+
+model VideoGrant {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  videoId   String
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, videoId])
+}
+
+// ─────────────────────────────────────────────
+// سجل أفعال الأدمن
+// ─────────────────────────────────────────────
+
+model AdminLog {
+  id         String   @id @default(cuid())
+  adminId    String
+  admin      User     @relation("AdminLogs", fields: [adminId], references: [id], onDelete: Cascade)
+  action     String // مثال: "student.create" أو "student.resetSessions"
+  targetType String? // "USER" | "VIDEO" | "SESSION"
+  targetId   String?
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([adminId])
+  @@index([createdAt])
+}

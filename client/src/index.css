@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════
+   الوضع الداكن (Dark Mode)
+   Tailwind v4: بنعرّفه يدوياً عشان يشتغل بالكلاس على <html>
+   (يضيف الكلاس <html class="dark"> عندنا في store/theme).
+════════════════════════════════════════ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ════════════════════════════════════════
+   نظام التصميم (Design Tokens)
+   كل الألوان متغيرات CSS، فبتتغيّر لوحدها بين الفاتح والداكن.
+   الفاتح: تركوازي (teal) + نيلي (indigo) للمسات.
+   الداكن: بنفسجي (violet) + سماوي (cyan) — لوحة مختلفة تماماً.
+   Tailwind بيحوّلها لكلاسات زي bg-brand-600 و text-ink-700.
+════════════════════════════════════════ */
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  /* الحركات (Animations) */
+  --animate-floaty: floaty 7s ease-in-out infinite;
+  --animate-floaty-slow: floaty-slow 11s ease-in-out infinite;
+  --animate-blob: blob 16s ease-in-out infinite;
+  --animate-gradient: gradient-pan 8s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-shine: shine 3.2s ease-in-out infinite;
+  --animate-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ربط الألوان بمتغيرات CSS (inline) عشان تتغيّر في الوضع الداكن */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-canvas: var(--canvas);
+  --color-line: var(--line);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+
+  --color-sand-50: var(--sand-50);
+  --color-sand-400: var(--sand-400);
+  --color-sand-500: var(--sand-500);
+
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-300: var(--ink-300);
+}
+
+/* ═══ الوضع الفاتح (الافتراضي) ═══ */
+:root {
+  --app-font: "Cairo", ui-sans-serif, system-ui, sans-serif;
+
+  --canvas: #eaefee;
+  --surface: #fbfcfc;
+  --surface-2: #e3eae9;
+  --line: #d6dedd;
+
+  --brand-50: #f0fdfa;
+  --brand-100: #ccfbf1;
+  --brand-200: #99f6e4;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #14b8a6;
+  --brand-600: #0d9488;
+  --brand-700: #0f766e;
+  --brand-800: #115e59;
+  --brand-900: #134e4a;
+
+  --accent-50: #eef2ff;
+  --accent-100: #e0e7ff;
+  --accent-200: #c7d2fe;
+  --accent-300: #a5b4fc;
+  --accent-400: #818cf8;
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-700: #4338ca;
+  --accent-800: #3730a3;
+  --accent-900: #312e81;
+
+  --sand-50: #fffbeb;
+  --sand-400: #fbbf24;
+  --sand-500: #f59e0b;
+
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-300: #cbd5e1;
+}
+
+/* ═══ الوضع الداكن: لوحة مختلفة (بنفسجي + سماوي) ═══ */
+.dark {
+  --canvas: #0e1526;
+  --surface: #182033;
+  --surface-2: #212b42;
+  --line: #34415c;
+
+  --brand-50: #17122b;
+  --brand-100: #221a44;
+  --brand-200: #31265f;
+  --brand-300: #5b3fa8;
+  --brand-400: #8b6ce8;
+  --brand-500: #a78bfa;
+  --brand-600: #8b5cf6;
+  --brand-700: #b9a2ff;
+  --brand-800: #7c3aed;
+  --brand-900: #6d28d9;
+
+  --accent-50: #08202b;
+  --accent-100: #0c3140;
+  --accent-200: #10465a;
+  --accent-300: #1a6d8c;
+  --accent-400: #22b8d6;
+  --accent-500: #22d3ee;
+  --accent-600: #06b6d4;
+  --accent-700: #67e8f9;
+  --accent-800: #0891b2;
+  --accent-900: #155e75;
+
+  --sand-50: #2a1f08;
+  --sand-400: #fbbf24;
+  --sand-500: #f59e0b;
+
+  --ink-900: #eef2f8;
+  --ink-700: #c3cfdf;
+  --ink-500: #8b9cb5;
+  --ink-300: #2b3853;
+
+  color-scheme: dark;
+}
+
+/* الخط اللاتيني أوضح في الواجهة الإنجليزية */
+html[lang="en"] {
+  --app-font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--app-font);
+  background-color: var(--canvas);
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background-color: var(--brand-200);
+  color: var(--brand-900);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-200) transparent;
+}
+
+@layer components {
+  .container-app {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+}
+
+/* ═══ أدوات مساعدة ═══ */
+
+/* نص متدرّج الألوان (يتغيّر مع الوضع) */
+.text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--brand-600),
+    var(--accent-600) 45%,
+    var(--brand-500) 90%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* خلفية شبكية خفيفة للـ hero */
+.bg-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* حركات */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes floaty-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-26px) rotate(1.5deg);
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(26px, -20px) scale(1.08);
+  }
+  66% {
+    transform: translate(-20px, 16px) scale(0.94);
+  }
+}
+
+@keyframes gradient-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-130%) skewX(-14deg);
+  }
+  60%,
+  100% {
+    transform: translateX(230%) skewX(-14deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

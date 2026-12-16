@@ -1,0 +1,8 @@
+node_modules
+dist
+# Prisma client بيتولّد تلقائياً بأمر prisma generate
+src/generated
+.env
+.env.*
+!.env.example
+*.log
