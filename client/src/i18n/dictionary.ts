@@ -108,8 +108,6 @@ export const ar = {
   'faq.2.a': 'برقم دخول (ID) وباسورد مؤقت بيوصلك من المدرّس، وأول دخول بتغيّر الباسورد.',
   'faq.3.q': 'أقدر أدخل من أكتر من جهاز؟',
   'faq.3.a': 'لأ، الحساب يشتغل على جهاز واحد في نفس الوقت. ولو قفلت المتصفح من غير خروج، الجلسة بتقفل لوحدها بعد فترة قصيرة من غير نشاط.',
-  'faq.4.q': 'الفيديوهات محميّة إزاي؟',
-  'faq.4.a': 'مفيش رابط دائم للفيديو أبداً. الخادم بيتحقق من صلاحيتك وبعدها يولّد رابط مؤقت قصير الأجل للمشاهدة فقط.',
   'faq.5.q': 'أحدّد مستواي من الأول إزاي؟',
   'faq.5.a': 'ماتقلقش — المدرّس بتحدد نقطة البداية المناسبة لك، وتفتحلك الجاي خطوة بخطوة.',
 
@@ -384,8 +382,6 @@ export const en: Record<DictKey, string> = {
   'faq.2.a': 'With your login ID and a temporary password from your teacher; on first login you change the password.',
   'faq.3.q': 'Can I log in from more than one device?',
   'faq.3.a': 'No, the account works on one device at a time. If you close the browser without logging out, the session ends by itself after a short idle period.',
-  'faq.4.q': 'How are the videos protected?',
-  'faq.4.a': 'There is never a permanent video link. The server verifies your access, then generates a short-lived temporary link for viewing only.',
   'faq.5.q': 'How is my starting level decided?',
   'faq.5.a': 'Do not worry — your teacher picks the right starting point for you and unlocks the next steps as you go.',
 

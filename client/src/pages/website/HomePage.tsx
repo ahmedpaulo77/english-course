@@ -61,7 +61,6 @@ const FAQ = [
   { q: 'faq.1.q', a: 'faq.1.a' },
   { q: 'faq.2.q', a: 'faq.2.a' },
   { q: 'faq.3.q', a: 'faq.3.a' },
-  { q: 'faq.4.q', a: 'faq.4.a' },
   { q: 'faq.5.q', a: 'faq.5.a' },
 ] as const
 
