@@ -36,7 +36,7 @@ jobs:
         env:
           # لو حطيت Variable في GitHub اسمه VITE_API_BASE_URL هيستخدمه،
           # وإلا هيستخدم رابط Render الافتراضي (لازم يكون فيه /api في الآخر).
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://lingua-api.onrender.com/api' }}
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://english-course-7tmb.onrender.com/api' }}
           VITE_BASE_PATH: /english-course/
 
       - uses: actions/configure-pages@v5
