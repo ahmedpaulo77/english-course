@@ -66,6 +66,12 @@ export default function AppLayout() {
             )}
             <ThemeToggle />
             <LanguageToggle />
+            <NavLink
+              to="/change-password"
+              className="hidden rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-bold text-ink-700 transition hover:border-brand-400 hover:text-brand-700 sm:inline-flex"
+            >
+              {t('auth.changeTitle')}
+            </NavLink>
             <button
               type="button"
               onClick={handleLogout}
