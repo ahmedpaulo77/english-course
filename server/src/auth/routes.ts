@@ -76,20 +76,19 @@ export async function authRoutes(app: FastifyInstance) {
       const valid = await verifyPassword(body.password, user.passwordHash)
       if (!valid) throw unauthorized('رقم الدخول أو الباسورد غير صحيح')
 
-      /* قاعدة الجهاز الواحد: لو فيه جلسة شغالة على جهاز مختلف نرفض الدخول.
-         استثناء الأدمن: لو الحساب عليه جلسة قديمة (مثلاً قفل المتصفح من غير خروج
-         أو بدّل بين رابطين مختلفين) بنصفّرها ونكمّل عادي عشان مايتقفلش برّه. */
+      /* قاعدة الجهاز الواحد: لو فيه جلسة شغالة على جهاز مختلف نرفض الدخول
+         (بتطبّق على الأدمن والطالب). */
       const active = await findActiveSession(user.id)
       if (active) {
         const sameDevice = Boolean(body.deviceId && active.deviceId && active.deviceId === body.deviceId)
-        if (!sameDevice && user.role !== 'ADMIN') {
+        if (!sameDevice) {
           throw new AppError(
             409,
             'SESSION_ACTIVE',
             'الحساب مفتوح على جهاز آخر. لازم تسجيل الخروج من الجهاز الأول الأول.',
           )
         }
-        // نفس الجهاز أو أدمن: نصفّر الجلسة القديمة ونكمّل عادي.
+        // نفس الجهاز: نصفّر الجلسة القديمة ونكمّل عادي.
         await revokeSession(active.id)
       }
 
