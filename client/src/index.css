@@ -28,6 +28,11 @@
   --animate-marquee: marquee 32s linear infinite;
   --animate-shine: shine 3.2s ease-in-out infinite;
   --animate-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-kenburns: kenburns 22s ease-in-out infinite alternate;
+  --animate-modal-in: modal-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-marquee-slow: marquee 46s linear infinite;
+  --animate-tick: tick 2.4s ease-in-out infinite;
 }
 
 /* ربط الألوان بمتغيرات CSS (inline) عشان تتغيّر في الوضع الداكن */
@@ -219,7 +224,151 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
 }
 
+/* ═══ خلفية الهيرو السينمائية (عميقة بالزمردي والذهبي) ═══ */
+.hero-shell {
+  background-color: #052925;
+  color: #f6f2e8;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(4, 30, 27, 0.97) 0%,
+    rgba(4, 30, 27, 0.9) 30%,
+    rgba(4, 30, 27, 0.58) 62%,
+    rgba(4, 30, 27, 0.26) 100%
+  );
+}
+
+html[dir="rtl"] .hero-overlay {
+  transform: scaleX(-1);
+}
+
+.hero-overlay-soft {
+  background: linear-gradient(
+    180deg,
+    rgba(4, 30, 27, 0.82) 0%,
+    rgba(4, 30, 27, 0.72) 45%,
+    rgba(4, 30, 27, 0.94) 100%
+  );
+}
+
+/* نص ذهبي متدرّج */
+.text-gradient-gold {
+  background-image: linear-gradient(100deg, #fef3c7, #fbbf24 35%, #fde68a 60%, #f59e0b 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* زجاج شفاف فوق الخلفيات الداكنة */
+.glass {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+/* لمعة بتعدّي على الكارت عند الـ hover */
+.card-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 85%
+  );
+  transform: translateX(-160%) skewX(-16deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .card-shine {
+  transform: translateX(300%) skewX(-16deg);
+}
+
+/* خط سفلي متحرك للروابط في النافبار */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-500), var(--sand-400));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link-active {
+  color: var(--brand-700);
+}
+
+/* خلفية أورورا ناعمة للأقسام */
+.section-aurora {
+  background-image:
+    radial-gradient(60% 55% at 12% 0%, rgba(20, 184, 166, 0.14), transparent 70%),
+    radial-gradient(50% 50% at 92% 8%, rgba(251, 191, 36, 0.14), transparent 70%),
+    radial-gradient(45% 45% at 50% 100%, rgba(99, 102, 241, 0.08), transparent 70%);
+}
+
+.dark .section-aurora {
+  background-image:
+    radial-gradient(60% 55% at 12% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(50% 50% at 92% 8%, rgba(34, 211, 238, 0.12), transparent 70%);
+}
+
 /* حركات */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.12);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-22px, 14px, 0) scale(0.94);
+    opacity: 0.6;
+  }
+}
+
+@keyframes tick {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
 @keyframes floaty {
   0%,
   100% {
@@ -301,5 +450,16 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

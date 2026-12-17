@@ -8,6 +8,8 @@ import AppLayout from '@/layouts/AppLayout'
 import RequireAuth from '@/components/auth/RequireAuth'
 import RequireRole from '@/components/auth/RequireRole'
 import HomePage from '@/pages/website/HomePage'
+import CoursesPage from '@/pages/website/CoursesPage'
+import AboutPage from '@/pages/website/AboutPage'
 import LoginPage from '@/pages/auth/LoginPage'
 import ChangePasswordPage from '@/pages/auth/ChangePasswordPage'
 import DashboardHome from '@/pages/app/DashboardHome'
@@ -48,6 +50,8 @@ export default function App() {
         {/* الصفحة التعريفية العامة */}
         <Route element={<LandingLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/courses" element={<CoursesPage />} />
+          <Route path="/about" element={<AboutPage />} />
         </Route>
 
         {/* الدخول */}

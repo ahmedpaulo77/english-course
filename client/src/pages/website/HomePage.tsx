@@ -21,6 +21,7 @@ import Reveal from '@/components/ui/Reveal'
 import { useT, useLangStore } from '@/i18n'
 import { whatsappLink } from '@/lib/brand'
 import { assetUrl } from '@/lib/assets'
+import { PUBLIC_LEVELS } from '@/lib/levels'
 
 const FEATURES = [
   { icon: Stack, title: 'features.1.title', desc: 'features.1.desc' },
@@ -180,7 +181,7 @@ export default function HomePage() {
             <div className="rounded-3xl border border-line bg-surface p-4 shadow-2xl shadow-brand-900/10">
               <div className="group/video relative grid aspect-video place-items-center overflow-hidden rounded-2xl">
                 <img
-                  src={assetUrl('images/hero-lesson.jpg')}
+                  src={assetUrl('images/level-b1.jpg')}
                   alt={t('content.1.title')}
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover/video:scale-105"
                 />
@@ -353,7 +354,7 @@ export default function HomePage() {
                   className="absolute -inset-5 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-500/35 via-accent-500/30 to-brand-700/35 blur-2xl"
                 />
                 <img
-                  src={assetUrl('images/showcase-student.jpg')}
+                  src={assetUrl('images/showcase.jpg')}
                   alt={t('showcase.title')}
                   loading="lazy"
                   className="w-full rounded-3xl border border-line object-cover shadow-2xl shadow-brand-900/25"
@@ -406,33 +407,69 @@ export default function HomePage() {
             <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
               {t('levels.title')}
             </h2>
-            <p className="mt-3 text-ink-500">{t('levels.subtitle')}</p>
+            <p className="mt-3 text-ink-500">{t('levels.previewSubtitle')}</p>
           </Reveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {LEVELS.map((level, index) => (
-              <Reveal key={level} delay={index * 80}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-900/10">
+            {PUBLIC_LEVELS.map((level, index) => (
+              <Reveal key={level.code} delay={index * 80}>
+                <Link
+                  to="/courses"
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-2 hover:shadow-xl ${level.glow}`}
+                >
+                  {/* صورة الغلاف */}
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      src={assetUrl(level.image)}
+                      alt={t(level.nameKey)}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"
+                    />
+                    {/* كود المستوى */}
+                    <span
+                      className={`absolute start-3 top-3 rounded-full bg-gradient-to-br ${level.accent} px-2.5 py-1 text-xs font-extrabold text-white shadow`}
+                    >
+                      {level.code}
+                    </span>
+                    {/* رقم المستوى */}
+                    <span className="absolute bottom-2 end-3 text-xs font-bold text-white/70">
+                      {String(level.order).padStart(2, '0')} / 05
+                    </span>
+                  </div>
+                  {/* نص الكارت */}
+                  <div className="flex flex-1 flex-col p-4">
+                    <h3 className="text-base font-extrabold text-ink-900 group-hover:text-brand-700 transition">
+                      {t(level.nameKey)}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-500 flex-1">
+                      {t(level.descKey)}
+                    </p>
+                  </div>
+                  {/* شريط hover في الأعلى */}
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-accent-500 transition-transform duration-500 group-hover:scale-x-100"
+                    className={`absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r ${level.accent} transition-transform duration-500 group-hover:scale-x-100`}
                   />
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-700 text-sm font-extrabold text-white shadow-md">
-                    {LEVEL_CODES[index]}
-                  </span>
-                  <span className="mt-4 text-xs font-bold text-ink-500">
-                    {String(index + 1).padStart(2, '0')} / 05
-                  </span>
-                  <h3 className="mt-1 text-lg font-extrabold text-ink-900">
-                    {t(`levels.${level}.name` as const)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-500">
-                    {t(`levels.${level}.desc` as const)}
-                  </p>
-                </div>
+                </Link>
               </Reveal>
             ))}
           </div>
+
+          {/* زر "شوف كل الكورسات" */}
+          <Reveal delay={120} className="mt-10 flex justify-center">
+            <Link
+              to="/courses"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-brand-300 bg-brand-50 px-7 py-3.5 text-sm font-bold text-brand-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-100 hover:shadow-md"
+            >
+              <Stack size={18} weight="duotone" />
+              {t('levels.openAll')}
+              {lang === 'ar' ? <ArrowLeft size={15} className="transition group-hover:-translate-x-0.5" /> : <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />}
+            </Link>
+          </Reveal>
         </div>
       </section>
 
